@@ -91,6 +91,10 @@ def main() -> None:
     # exactly the validated line, byte for byte.
     if out.read_text(encoding="utf-8") != text:
         raise RuntimeError("round-trip check failed: entry.txt differs")
+    # The gate counts characters; the file must hold exactly that many
+    # bytes — no trailing newline, no encoding surprise.
+    if out.stat().st_size != len(text.encode("utf-8")):
+        raise RuntimeError("round-trip check failed: entry.txt byte size differs")
 
 
 if __name__ == "__main__":
